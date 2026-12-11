@@ -579,7 +579,7 @@ function ForexCharts() {
       <main className="forex-content">
         <section className="forex-intro">
           <span className="forex-eyebrow">LIVE PROVIDER PRICES + RISK-FREE PRACTICE</span>
-          <h1>Forex <span>Charts</span></h1>
+          <h1>Live <span>Trade</span></h1>
           <p>Track provider-sourced prices and practice bracket trades with automatic stop-loss and take-profit levels. No broker orders or real money.</p>
           <a className="forex-practice-shortcut" href="#forex-practice-panel">
             Open bracket-order practice <ArrowDownRight size={17} />
