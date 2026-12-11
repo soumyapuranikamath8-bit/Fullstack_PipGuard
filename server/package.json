@@ -2,7 +2,10 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
+  "main": "app.js",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "test": "node --test",
     "start": "node server.js",

@@ -42,6 +42,48 @@ The client uses `http://localhost:5175` and exits with an error if that port is
 already occupied, rather than silently switching to an origin that Google has
 not authorized. The API listens on port `5000`.
 
+## Deploying on Vercel
+
+This repository contains two independent applications and intentionally has no
+root `package.json`. Create **two Vercel projects from the same Git repository**;
+do not set either project's Root Directory to the repository root:
+
+1. **Frontend:** set Root Directory to `client`, Framework Preset to Vite,
+   Build Command to `npm run build`, and Output Directory to `dist`.
+   `client/vercel.json` rewrites SPA paths to `index.html`.
+2. **API:** set Root Directory to `server` and Framework Preset to Express.
+   Vercel detects the default-exported Express app in `server/app.js`. The
+   local-only `server/server.js` starts a listener for development; Vercel
+   invokes the exported app as a function.
+
+Set these variables in the corresponding Vercel project settings; do not commit
+production `.env` files:
+
+| Project | Environment variable | Value |
+| --- | --- | --- |
+| Frontend | `VITE_API_URL` | Backend Vercel URL, with no trailing slash |
+| Frontend | `VITE_GOOGLE_CLIENT_ID` | Google Web OAuth client ID |
+| API | `MONGO_URI` | MongoDB Atlas connection string |
+| API | `JWT_SECRET` | Long, random secret |
+| API | `GOOGLE_CLIENT_ID` | The same Google Web OAuth client ID |
+| API | `CLIENT_URL` | Frontend Vercel origin, without a trailing slash |
+| API | `TWELVE_DATA_API_KEY` | Twelve Data key, if using market-data features |
+| API | `TWELVE_DATA_FX_DATA_STATUS` | `live` only when licensed; otherwise `delayed` |
+
+For Vercel preview domains, set `CLIENT_URLS` on the API to a comma-separated
+list of additional exact allowed frontend origins. Add the frontend production
+and preview origins to the Google OAuth client's **Authorized JavaScript
+origins**. Confirm MongoDB Atlas network access permits Vercel's outbound
+connections; avoid allowing all IPs unless you have accepted that security
+trade-off.
+
+`VITE_API_URL` is embedded during the frontend build, so set it for each Vercel
+environment and redeploy after changing it. The API allows credentialed CORS
+only from configured frontend origins. Production auth cookies use `Secure`,
+`HttpOnly`, and `SameSite=None` so they can be sent between separate Vercel
+projects; custom frontend/API domains under the same site are preferable where
+available.
+
 ## Trading features
 
 The authenticated dashboard links to the Trading Journal, Trading Charts, and

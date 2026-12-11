@@ -1,11 +1,8 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
-import axios from 'axios';
+import api from '../api/axios.js';
 
 const AuthContext = createContext(null);
-
-axios.defaults.baseURL = 'http://localhost:5000';
-axios.defaults.withCredentials = true;
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -13,7 +10,7 @@ export const AuthProvider = ({ children }) => {
 
   const fetchUser = async () => {
     try {
-      const response = await axios.get('/api/auth/me');
+      const response = await api.get('/api/auth/me');
       setUser(response.data.user);
     } catch (error) {
       setUser(null);
@@ -32,7 +29,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      await axios.post('/api/auth/logout');
+      await api.post('/api/auth/logout');
     } catch (error) {
       console.error('Logout failed:', error);
     } finally {

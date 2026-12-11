@@ -19,11 +19,19 @@ const createToken = (user) => {
   );
 };
 
+const authCookieOptions = () => {
+  const isProduction = process.env.NODE_ENV === 'production';
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax',
+    path: '/',
+  };
+};
+
 const setAuthCookie = (res, token) => {
   res.cookie('pipguard_token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    ...authCookieOptions(),
     maxAge: 24 * 60 * 60 * 1000,
   });
 };
@@ -268,11 +276,7 @@ export const passwordLogin = async (req, res) => {
 
 // LOGOUT
 export const logout = (req, res) => {
-  res.clearCookie('pipguard_token', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-  });
+  res.clearCookie('pipguard_token', authCookieOptions());
 
   return res.status(200).json({
     success: true,

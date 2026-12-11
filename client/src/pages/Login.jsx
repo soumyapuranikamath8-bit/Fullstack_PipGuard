@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api, { apiBaseUrl } from '../api/axios.js';
 import { useAuth } from '../context/AuthContext';
 import {
   Eye,
@@ -13,6 +13,16 @@ import {
   LogIn,
 } from 'lucide-react';
 import './Login.css';
+
+const requestErrorMessage = (error, fallback) => {
+  if (!apiBaseUrl) {
+    return 'VITE_API_URL is not configured for this deployment.';
+  }
+  return error.response?.data?.message ||
+    (!error.response
+      ? `Cannot reach the PipGuard API at ${apiBaseUrl}.`
+      : fallback);
+};
 
 const Login = () => {
   const navigate = useNavigate();
@@ -46,19 +56,14 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/auth/login', {
+      const response = await api.post('/api/auth/login', {
         username,
         password,
       });
 
       finishLogin(response.data.user);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          (!err.response
-            ? 'Cannot reach the PipGuard server at http://localhost:5000. Start the server and try again.'
-            : 'Login failed. Please try again.')
-      );
+      setError(requestErrorMessage(err, 'Login failed. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -70,7 +75,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/auth/google', {
+      const response = await api.post('/api/auth/google', {
         credential: credentialResponse.credential,
       });
 
@@ -82,12 +87,7 @@ const Login = () => {
         finishLogin(response.data.user);
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          (!err.response
-            ? 'Cannot reach the PipGuard server at http://localhost:5000. Start the server and try again.'
-            : 'Google verification failed.')
-      );
+      setError(requestErrorMessage(err, 'Google verification failed.'));
     } finally {
       setLoading(false);
     }
@@ -111,7 +111,7 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/auth/complete-setup', {
+      const response = await api.post('/api/auth/complete-setup', {
         setupToken,
         username,
         password,
@@ -119,9 +119,7 @@ const Login = () => {
 
       finishLogin(response.data.user);
     } catch (err) {
-      setError(
-        err.response?.data?.message || 'Account setup failed.'
-      );
+      setError(requestErrorMessage(err, 'Account setup failed.'));
     } finally {
       setLoading(false);
     }

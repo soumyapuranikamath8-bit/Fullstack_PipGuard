@@ -13,6 +13,13 @@ import authMiddleware from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
+router.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'PipGuard authentication API is available.',
+  });
+});
+
 // Google verification for first-time users
 router.post('/google', googleLogin);
 
