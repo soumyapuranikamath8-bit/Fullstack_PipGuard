@@ -1,0 +1,897 @@
+.forex-page {
+  min-height: 100vh;
+  color: #f3f6fc;
+  background: #07111f;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.forex-page * {
+  box-sizing: border-box;
+}
+
+.forex-header {
+  min-height: 70px;
+  padding: 12px clamp(18px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #091525;
+  border-bottom: 1px solid #1b2b40;
+}
+
+.forex-back,
+.forex-add-watchlist,
+.forex-drawing-tools button,
+.forex-intervals button,
+.forex-indicator-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  color: #d7e0ed;
+  background: #111f31;
+  border: 1px solid #29394e;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.forex-back:hover,
+.forex-add-watchlist:hover,
+.forex-drawing-tools button:hover {
+  border-color: #a3ff65;
+}
+
+.forex-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a3ff65;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.forex-brand span span {
+  color: #f3f6fc;
+}
+
+.forex-market-label {
+  color: #a3ff65;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.forex-content {
+  width: min(1380px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 38px 0 48px;
+}
+
+.forex-intro {
+  margin-bottom: 24px;
+}
+
+.forex-eyebrow {
+  color: #a3ff65;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.forex-intro h1 {
+  margin: 9px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 4.4vw, 50px);
+}
+
+.forex-intro h1 span {
+  color: #a3ff65;
+}
+
+.forex-intro p,
+.forex-section-heading p {
+  color: #94a5b9;
+  line-height: 1.6;
+}
+
+.forex-practice-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  color: #091525;
+  background: #a3ff65;
+  border: 1px solid #a3ff65;
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.forex-practice-shortcut:hover {
+  background: #bcff8e;
+}
+
+.forex-practice-shortcut:focus-visible {
+  outline: 2px solid #f3f6fc;
+  outline-offset: 3px;
+}
+
+.forex-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.forex-sidebar,
+.forex-main {
+  min-width: 0;
+  background: #0c192a;
+  border: 1px solid #203148;
+  border-radius: 15px;
+}
+
+.forex-sidebar {
+  padding: 18px;
+}
+
+.forex-section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.forex-section-heading p {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.forex-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 11px;
+}
+
+.forex-search svg {
+  position: absolute;
+  left: 11px;
+  color: #8190a4;
+}
+
+.forex-search input,
+.forex-practice-form input {
+  width: 100%;
+  padding: 10px 11px 10px 35px;
+  color: #eef3fa;
+  background: #081321;
+  border: 1px solid #2a3a50;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.forex-search input:focus,
+.forex-practice-form input:focus {
+  outline: 2px solid #a3ff65;
+  outline-offset: 1px;
+}
+
+.forex-pair-list {
+  display: grid;
+  gap: 5px;
+}
+
+.forex-pair-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  color: #e7edf5;
+  text-align: left;
+  background: #0a1626;
+  border: 1px solid #1c2b3f;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.forex-pair-option:hover,
+.forex-pair-option.active {
+  border-color: #a3ff65;
+  background: #122139;
+}
+
+.forex-pair-option.active > svg {
+  flex: 0 0 auto;
+  color: #a3ff65;
+}
+
+.forex-pair-option strong,
+.forex-pair-option small,
+.forex-watch-item strong,
+.forex-watch-item small {
+  display: block;
+}
+
+.forex-pair-option small,
+.forex-watch-item small {
+  margin-top: 4px;
+  color: #8d9db1;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.forex-watchlist {
+  margin-top: 21px;
+  padding-top: 15px;
+  border-top: 1px solid #203148;
+}
+
+.forex-watchlist-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.forex-watchlist-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 18px;
+}
+
+.forex-watchlist-heading h2 svg {
+  color: #a3ff65;
+}
+
+.forex-watchlist-heading > span {
+  color: #91a1b5;
+  font-size: 15px;
+}
+
+.forex-watch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid #1d2b3e;
+}
+
+.forex-watch-item > button:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  color: #e7edf5;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.forex-watch-item > button:first-child:hover strong {
+  color: #a3ff65;
+}
+
+.forex-icon-button {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #8d9db1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.forex-icon-button:hover {
+  color: #ff8585;
+  border-color: #3a2a35;
+}
+
+.forex-add-watchlist {
+  width: 100%;
+  margin-top: 12px;
+  color: #a3ff65;
+  font-size: 16px;
+}
+
+.forex-main {
+  padding: 18px;
+}
+
+.forex-instrument {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.forex-instrument-title {
+  flex: 1 1 180px;
+}
+
+.forex-instrument-title h2 {
+  margin: 5px 0 0;
+  font-size: 26px;
+}
+
+.forex-quote {
+  display: grid;
+  gap: 3px;
+  text-align: right;
+}
+
+.forex-quote strong {
+  font-size: 25px;
+}
+
+.forex-quote small {
+  color: #8999ad;
+  font-size: 14px;
+}
+
+.forex-positive {
+  color: #a3ff65 !important;
+}
+
+.forex-negative {
+  color: #ff8585 !important;
+}
+
+.forex-quote span {
+  font-size: 16px;
+}
+
+.forex-data-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0;
+  padding: 10px 12px;
+  color: #aab8ca;
+  background: #0a1626;
+  border: 1px solid #1d2d42;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.forex-data-notice strong {
+  color: #f2cf79;
+}
+
+.forex-data-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f2cf79;
+}
+
+.forex-data-dot.live {
+  background: #a3ff65;
+  box-shadow: 0 0 9px #a3ff65;
+}
+
+.forex-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.forex-intervals,
+.forex-chart-types,
+.forex-indicator-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.forex-intervals button,
+.forex-chart-types button,
+.forex-indicator-controls button,
+.forex-drawing-tools button {
+  padding: 7px 10px;
+  color: #9aabbe;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.forex-intervals button.active,
+.forex-chart-types button.active,
+.forex-indicator-controls button.active,
+.forex-drawing-tools button.active {
+  color: #091525;
+  background: #a3ff65;
+  border-color: #a3ff65;
+  font-weight: 800;
+}
+
+.forex-panel {
+  min-width: 0;
+  margin-top: 12px;
+  padding: 13px;
+  background: #0a1626;
+  border: 1px solid #1e2e43;
+  border-radius: 11px;
+}
+
+.forex-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.forex-panel-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.forex-panel-heading h3 svg {
+  color: #a3ff65;
+}
+
+.forex-panel-heading span {
+  color: #8292a7;
+  font-size: 14px;
+}
+
+.forex-chart-host {
+  position: relative;
+  width: 100%;
+  height: 380px;
+}
+
+.forex-chart-container,
+.forex-drawing-svg,
+.forex-drawing-capture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.forex-drawing-svg {
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.forex-drawing-capture {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.forex-drawing-capture.active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.forex-page .recharts-cartesian-axis-tick-value,
+.forex-page .recharts-default-tooltip {
+  font-size: 16px;
+}
+
+.forex-drawing-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.forex-drawing-tools button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.forex-drawing-tools > span {
+  color: #f2cf79;
+  font-size: 15px;
+}
+
+.forex-explanation-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.forex-explanation,
+.forex-level-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  background: #0a1626;
+  border: 1px solid #1e2e43;
+  border-radius: 10px;
+}
+
+.forex-explanation > svg {
+  flex: 0 0 auto;
+  color: #94a5b9;
+}
+
+.forex-explanation.bullish > svg {
+  color: #a3ff65;
+}
+
+.forex-explanation.bearish > svg {
+  color: #ff8585;
+}
+
+.forex-explanation > div,
+.forex-level-summary {
+  display: grid;
+  gap: 5px;
+}
+
+.forex-explanation strong,
+.forex-level-summary strong {
+  font-size: 16px;
+}
+
+.forex-explanation span,
+.forex-level-summary span {
+  color: #94a5b9;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.forex-indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.forex-subpanel {
+  margin-top: 12px;
+}
+
+.forex-legend {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 13px;
+  color: #94a5b9;
+  background: #0a1626;
+  border: 1px solid #1e2e43;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.forex-legend strong {
+  color: #e8eef6;
+  font-size: 16px;
+}
+
+.forex-legend i {
+  display: inline-block;
+  width: 13px;
+  height: 3px;
+  margin-right: 7px;
+  vertical-align: middle;
+  background: #72bbff;
+}
+
+.forex-legend .legend-ema50 {
+  background: #c49bff;
+}
+
+.forex-legend .legend-rsi {
+  background: #c49bff;
+}
+
+.forex-legend .legend-level {
+  background: #56c5a5;
+}
+
+.forex-legend .legend-marker {
+  background: #a3ff65;
+}
+
+.forex-demo {
+  margin-top: 16px;
+  padding: 16px;
+  background: #0a1626;
+  border: 1px solid #3b5034;
+  border-radius: 12px;
+}
+
+.forex-demo-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.forex-demo-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.forex-demo-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.forex-demo-heading p {
+  max-width: 460px;
+  margin: 0;
+  color: #94a5b9;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.forex-demo-badge {
+  padding: 5px 7px;
+  color: #101a10;
+  background: #a3ff65;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.forex-demo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 13px 0;
+}
+
+.forex-demo-summary > div {
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+  padding: 10px;
+  background: #0e1c2d;
+  border: 1px solid #203148;
+  border-radius: 8px;
+}
+
+.forex-demo-summary span {
+  color: #94a5b9;
+  font-size: 14px;
+}
+
+.forex-demo-summary strong {
+  font-size: 18px;
+}
+
+.forex-practice-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 9px;
+}
+
+.forex-practice-form label {
+  display: grid;
+  gap: 6px;
+  color: #aab8ca;
+  font-size: 15px;
+}
+
+.forex-practice-form input {
+  padding-left: 10px;
+  font-size: 17px;
+}
+
+.forex-practice-form label small {
+  color: #8292a7;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.forex-buy-button,
+.forex-sell-button,
+.forex-position-row > button {
+  min-height: 38px;
+  padding: 8px 10px;
+  color: #101a10;
+  background: #a3ff65;
+  border: 1px solid #a3ff65;
+  border-radius: 7px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.forex-sell-button {
+  color: #fff;
+  background: #9d3949;
+  border-color: #b35362;
+}
+
+.forex-buy-button:disabled,
+.forex-sell-button:disabled,
+.forex-position-row > button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.forex-open-positions,
+.forex-closed-trades {
+  margin-top: 15px;
+}
+
+.forex-open-positions h3,
+.forex-closed-trades h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.forex-position-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #203148;
+}
+
+.forex-position-row > div {
+  display: grid;
+  gap: 4px;
+}
+
+.forex-position-row small,
+.forex-position-row strong,
+.forex-closed-row {
+  font-size: 15px;
+}
+
+.forex-position-row small {
+  color: #94a5b9;
+}
+
+.forex-position-row > button {
+  color: #e8eef6;
+  background: #111f31;
+  border-color: #2b3b50;
+  font-weight: 600;
+}
+
+.forex-closed-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  color: #94a5b9;
+  border-top: 1px solid #203148;
+}
+
+.forex-error,
+.forex-error-panel,
+.forex-loading,
+.forex-success {
+  padding: 10px;
+  color: #ffb6b6;
+  background: #351f27;
+  border: 1px solid #653743;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.forex-error-panel,
+.forex-loading {
+  margin: 12px 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.forex-loading {
+  color: #b7c5d6;
+  background: #0a1626;
+  border-color: #203148;
+}
+
+.forex-success {
+  color: #c7f5a4;
+  background: #192b20;
+  border-color: #37583c;
+}
+
+.forex-muted {
+  color: #8d9db1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.forex-disclaimer {
+  margin-top: 17px;
+  color: #8292a7;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 960px) {
+  .forex-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .forex-sidebar {
+    order: 2;
+  }
+
+  .forex-main {
+    order: 1;
+  }
+
+  .forex-pair-list {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .forex-content {
+    width: calc(100% - 24px);
+    padding-top: 26px;
+  }
+
+  .forex-back {
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .forex-market-label {
+    font-size: 12px;
+  }
+
+  .forex-main,
+  .forex-sidebar {
+    padding: 12px;
+  }
+
+  .forex-quote {
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .forex-quote strong {
+    font-size: 23px;
+  }
+
+  .forex-chart-host {
+    height: 300px;
+  }
+
+  .forex-explanation-row {
+    grid-template-columns: 1fr;
+  }
+
+  .forex-practice-form {
+    grid-template-columns: 1fr;
+  }
+
+  .forex-position-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .forex-position-row > button {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,260 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+.analyzer-page {
+  min-height: 100vh;
+  background: #080d18;
+  color: #f3f6fc;
+  font-family: 'DM Sans', sans-serif;
+  padding-bottom: 50px;
+}
+
+.analyzer-header {
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0c1422;
+  border-bottom: 1px solid #202b3b;
+}
+
+.analyzer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a3ff65;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.analyzer-header button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid #30415a;
+  border-radius: 9px;
+  background: #172437;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.analyzer-header button:hover {
+  border-color: #a3ff65;
+  color: #a3ff65;
+}
+
+.analyzer-container {
+  width: min(1000px, 90%);
+  margin: 55px auto;
+}
+
+.analyzer-hero {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.analyzer-hero span {
+  color: #a3ff65;
+  font-size: 14px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.analyzer-hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(34px, 5.5vw, 48px);
+  margin: 15px 0;
+}
+
+.analyzer-hero p {
+  color: #9ba9bd;
+  line-height: 1.7;
+}
+
+.analyzer-card {
+  background: #101b2c;
+  border: 1px solid #26364b;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.analyzer-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 0 0 30px;
+}
+
+.analyzer-card h2 svg {
+  color: #a3ff65;
+}
+
+.analyzer-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.analyzer-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #c8d3e2;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.analyzer-fields input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #30415a;
+  border-radius: 9px;
+  background: #0a1321;
+  color: white;
+  font: inherit;
+  outline: none;
+}
+
+.analyzer-fields input:focus {
+  border-color: #a3ff65;
+  box-shadow: 0 0 0 3px rgba(163, 255, 101, 0.1);
+}
+
+.analyzer-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.analyzer-result {
+  padding: 24px 12px;
+  text-align: center;
+  background: #0a1421;
+  border: 1px solid #30415a;
+  border-radius: 13px;
+}
+
+.analyzer-result svg {
+  color: #a3ff65;
+  margin-bottom: 12px;
+}
+
+.analyzer-result span {
+  display: block;
+  color: #91a2b8;
+  font-size: 14px;
+}
+
+.analyzer-result h3 {
+  color: #a3ff65;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  margin: 12px 0 0;
+}
+
+.risk-assessment {
+  margin-top: 35px;
+  padding: 25px;
+  background: #0a1421;
+  border: 1px solid #30415a;
+  border-radius: 13px;
+}
+
+.risk-assessment h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  margin-top: 0;
+}
+
+.risk-percentage {
+  color: #a3ff65;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.risk-progress {
+  height: 10px;
+  background: #26364b;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.risk-progress-fill {
+  height: 100%;
+  background: #a3ff65;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.risk-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.risk-status svg {
+  color: #a3ff65;
+  flex-shrink: 0;
+}
+
+.risk-status strong {
+  color: #a3ff65;
+}
+
+.risk-status p {
+  color: #91a2b8;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.analyzer-reset {
+  margin-top: 25px;
+  padding: 13px 22px;
+  border: 1px solid #a3ff65;
+  border-radius: 9px;
+  background: transparent;
+  color: #a3ff65;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.analyzer-reset:hover {
+  background: #a3ff65;
+  color: #080d18;
+}
+
+.analyzer-note {
+  margin-top: 25px;
+  color: #91a2b8;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+  .analyzer-header {
+    padding: 15px 5%;
+  }
+
+  .analyzer-container {
+    width: 92%;
+    margin: 35px auto;
+  }
+
+  .analyzer-card {
+    padding: 22px 17px;
+  }
+
+  .analyzer-fields,
+  .analyzer-results {
+    grid-template-columns: 1fr;
+  }
+}
