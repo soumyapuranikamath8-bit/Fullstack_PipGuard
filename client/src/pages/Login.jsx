@@ -38,8 +38,9 @@ const Login = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const finishLogin = (user) => {
-    login(user);
+  const finishLogin = async () => {
+    const response = await api.get('/api/auth/me');
+    login(response.data.user);
     navigate('/');
   };
 
@@ -56,12 +57,12 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await api.post('/api/auth/login', {
+      await api.post('/api/auth/login', {
         username,
         password,
       });
 
-      finishLogin(response.data.user);
+      await finishLogin();
     } catch (err) {
       setError(requestErrorMessage(err, 'Login failed. Please try again.'));
     } finally {
@@ -84,7 +85,7 @@ const Login = () => {
         setGoogleUser(response.data.user);
         setMode('setup');
       } else {
-        finishLogin(response.data.user);
+        await finishLogin();
       }
     } catch (err) {
       setError(requestErrorMessage(err, 'Google verification failed.'));
@@ -111,13 +112,13 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const response = await api.post('/api/auth/complete-setup', {
+      await api.post('/api/auth/complete-setup', {
         setupToken,
         username,
         password,
       });
 
-      finishLogin(response.data.user);
+      await finishLogin();
     } catch (err) {
       setError(requestErrorMessage(err, 'Account setup failed.'));
     } finally {
