@@ -44,7 +44,12 @@ import {
   calculateRSI,
 } from '../utils/technicalIndicators.js';
 import { findSupportResistance } from '../utils/forexIndicators.js';
-import { getBracketExit, validateBracketOrder } from '../utils/forexPracticeOrders.js';
+import {
+  calculatePracticeAccount,
+  INITIAL_PRACTICE_BALANCE_USD,
+  getBracketExit,
+  validateBracketOrder,
+} from '../utils/forexPracticeOrders.js';
 import './ForexCharts.css';
 
 const pairs = [
@@ -106,7 +111,7 @@ const getLatestBarTime = (bars, eventTime) => {
   return closest;
 };
 
-function ForexCharts() {
+function ForexCharts({ liveTradingMode = false }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const storageIdentity = user?._id || user?.id || user?.email;
@@ -295,6 +300,18 @@ function ForexCharts() {
   const bars = series?.values || [];
   const quoteCurrency = selectedPair.split('/')[1];
   const currentPrice = series?.quote?.price;
+  const accountQuotePrices = useMemo(
+    () => Object.fromEntries(demo.open.map((trade) => [
+      trade.pair,
+      trade.pair === selectedPair ? currentPrice : positionQuotes[trade.pair]?.price,
+    ])),
+    [currentPrice, demo.open, positionQuotes, selectedPair]
+  );
+  const practiceAccount = calculatePracticeAccount(
+    demo,
+    accountQuotePrices,
+    INITIAL_PRACTICE_BALANCE_USD
+  );
   const ema20 = useMemo(() => calculateEMA(bars, 20), [bars]);
   const ema50 = useMemo(() => calculateEMA(bars, 50), [bars]);
   const ema200 = useMemo(() => calculateEMA(bars, 200), [bars]);
@@ -488,10 +505,10 @@ function ForexCharts() {
       setDemoMessage(
         reason === 'Manual close'
           ? 'Closed simulated practice trade and saved it to your Trading Journal.'
-          : `${reason} triggered. Simulated trade closed at ${formatPrice(closePrice, quoteCurrency)}.`
+          : `${reason} triggered. Simulated trade closed at ${formatPrice(closePrice, trade.pair.split('/')[1])}.`
       );
     }
-  }, [currentPrice, demo, quoteCurrency, storageKey, syncClosedTrades]);
+  }, [currentPrice, demo, storageKey, syncClosedTrades]);
 
   useEffect(() => {
     for (const trade of demo.open) {
@@ -573,14 +590,18 @@ function ForexCharts() {
           <ArrowLeft size={17} /> Dashboard
         </button>
         <div className="forex-brand"><Globe2 size={22} /><span>Pip<span>Guard</span></span></div>
-        <span className="forex-market-label">FOREX EDUCATION</span>
+        <span className="forex-market-label">{liveTradingMode ? 'LIVE TRADING' : 'FOREX EDUCATION'}</span>
       </header>
 
       <main className="forex-content">
         <section className="forex-intro">
           <span className="forex-eyebrow">LIVE PROVIDER PRICES + RISK-FREE PRACTICE</span>
-          <h1>Live <span>Trade</span></h1>
-          <p>Track provider-sourced prices and practice bracket trades with automatic stop-loss and take-profit levels. No broker orders or real money.</p>
+          <h1>{liveTradingMode ? <>Live <span>Trading</span></> : <>Live <span>Trade</span></>}</h1>
+          <p>
+            Track Twelve Data market prices and place virtual Forex trades with
+            bracket orders. Quotes may be delayed by your provider plan; all
+            orders and balances are simulated. No broker connection or real money.
+          </p>
           <a className="forex-practice-shortcut" href="#forex-practice-panel">
             Open bracket-order practice <ArrowDownRight size={17} />
           </a>
@@ -915,6 +936,32 @@ function ForexCharts() {
                 </div>
               )}
               {demoMessage && <p className="forex-success" role="status">{demoMessage}</p>}
+              <div className="forex-demo-summary forex-account-summary" aria-label="Virtual account summary">
+                <div>
+                  <span>Virtual balance (USD)</span>
+                  <strong>{formatPrice(practiceAccount.balanceUsd, 'USD')}</strong>
+                </div>
+                <div>
+                  <span>Open positions</span>
+                  <strong>{demo.open.length}</strong>
+                </div>
+                <div>
+                  <span>Unrealized P/L (USD)</span>
+                  <strong className={
+                    practiceAccount.unrealizedPnlUsd == null
+                      ? ''
+                      : practiceAccount.unrealizedPnlUsd >= 0
+                        ? 'forex-positive'
+                        : 'forex-negative'
+                  }>
+                    {formatPrice(practiceAccount.unrealizedPnlUsd, 'USD')}
+                  </strong>
+                </div>
+                <div>
+                  <span>Virtual equity (USD)</span>
+                  <strong>{formatPrice(practiceAccount.equityUsd, 'USD')}</strong>
+                </div>
+              </div>
               <div className="forex-demo-summary">
                 <div><span>Open {selectedPair} positions</span><strong>{openPracticeTrades.length}</strong></div>
                 <div><span>Simulated realized P/L</span><strong className={realizedPnl >= 0 ? 'forex-positive' : 'forex-negative'}>{formatPrice(realizedPnl, quoteCurrency)}</strong></div>
@@ -980,25 +1027,36 @@ function ForexCharts() {
                   disabled={!series?.quote || !demoLoaded}
                 >Simulate Sell at {formatPrice(Number(currentPrice), quoteCurrency)}</button>
               </div>
-              {openPracticeTrades.length > 0 && (
+              {demo.open.length > 0 && (
                 <div className="forex-open-positions">
                   <h3>Open simulated positions</h3>
-                  {openPracticeTrades.map((trade) => {
-                    const pnl = (trade.side === 'buy' ? 1 : -1) * (Number(currentPrice) - trade.entryPrice) * trade.units;
+                  {demo.open.map((trade) => {
+                    const tradePrice = trade.pair === selectedPair
+                      ? currentPrice
+                      : positionQuotes[trade.pair]?.price;
+                    const tradeQuoteCurrency = trade.pair.split('/')[1];
+                    const hasCurrentQuote = tradePrice != null && Number.isFinite(Number(tradePrice));
+                    const pnl = hasCurrentQuote
+                      ? (trade.side === 'buy' ? 1 : -1) * (Number(tradePrice) - trade.entryPrice) * trade.units
+                      : null;
                     return (
                       <div className="forex-position-row" key={trade.id}>
                         <div>
                           <strong className={trade.side === 'buy' ? 'forex-positive' : 'forex-negative'}>
-                            {trade.side.toUpperCase()} {trade.units.toLocaleString()} {selectedPair.split('/')[0]}
+                            {trade.side.toUpperCase()} {trade.units.toLocaleString()} {trade.pair.split('/')[0]} · {trade.pair}
                           </strong>
                           <small>
-                            Entry {formatPrice(trade.entryPrice, quoteCurrency)} · Stoploss {trade.stopLoss == null ? '—' : formatPrice(trade.stopLoss, quoteCurrency)} · Take profit {trade.takeProfit == null ? '—' : formatPrice(trade.takeProfit, quoteCurrency)} · {formatTime(Math.floor(new Date(trade.openedAt).getTime() / 1000))}
+                            Entry {formatPrice(trade.entryPrice, tradeQuoteCurrency)} · Current {formatPrice(tradePrice, tradeQuoteCurrency)} · Stop loss {trade.stopLoss == null ? '—' : formatPrice(trade.stopLoss, tradeQuoteCurrency)} · Take profit {trade.takeProfit == null ? '—' : formatPrice(trade.takeProfit, tradeQuoteCurrency)} · {formatTime(Math.floor(new Date(trade.openedAt).getTime() / 1000))}
                           </small>
                         </div>
-                        <strong className={pnl >= 0 ? 'forex-positive' : 'forex-negative'}>
-                          {formatPrice(pnl, quoteCurrency)}
+                        <strong className={pnl == null ? '' : pnl >= 0 ? 'forex-positive' : 'forex-negative'}>
+                          {formatPrice(pnl, tradeQuoteCurrency)}
                         </strong>
-                        <button type="button" onClick={() => closeDemoTrade(trade)} disabled={!series?.quote}>
+                        <button
+                          type="button"
+                          onClick={() => closeDemoTrade(trade, Number(tradePrice))}
+                          disabled={!hasCurrentQuote}
+                        >
                           Close practice trade
                         </button>
                       </div>

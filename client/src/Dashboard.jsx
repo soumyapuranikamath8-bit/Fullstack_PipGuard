@@ -55,10 +55,10 @@ function Dashboard() {
       path: '/trading-charts',
     },
     {
-      title: 'Live Trade',
-      description: 'View provider prices and place virtual Forex trades with stop-loss and take-profit levels.',
+      title: 'Live Trading',
+      description: 'View provider market data and place virtual Forex trades. No real broker orders.',
       icon: LineChart,
-      path: '/forex-charts',
+      path: '/live-trading',
     },
     {
       title: 'Trading Tutors',

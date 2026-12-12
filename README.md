@@ -50,7 +50,9 @@ do not set either project's Root Directory to the repository root:
 
 1. **Frontend:** set Root Directory to `client`, Framework Preset to Vite,
    Build Command to `npm run build`, and Output Directory to `dist`.
-   `client/vercel.json` rewrites SPA paths to `index.html`.
+   `client/vercel.json` proxies `/api/*` to the backend and rewrites SPA paths
+   to `index.html`. Keep its API destination set to the backend used by this
+   deployment; it currently points to the Render service.
 2. **API:** set Root Directory to `server` and Framework Preset to Express.
    Vercel detects the default-exported Express app in `server/app.js`. The
    local-only `server/server.js` starts a listener for development; Vercel
@@ -61,7 +63,6 @@ production `.env` files:
 
 | Project | Environment variable | Value |
 | --- | --- | --- |
-| Frontend | `VITE_API_URL` | Backend Vercel URL, with no trailing slash |
 | Frontend | `VITE_GOOGLE_CLIENT_ID` | Google Web OAuth client ID |
 | API | `MONGO_URI` | MongoDB Atlas connection string |
 | API | `JWT_SECRET` | Long, random secret |
@@ -77,12 +78,11 @@ origins**. Confirm MongoDB Atlas network access permits Vercel's outbound
 connections; avoid allowing all IPs unless you have accepted that security
 trade-off.
 
-`VITE_API_URL` is embedded during the frontend build, so set it for each Vercel
-environment and redeploy after changing it. The API allows credentialed CORS
-only from configured frontend origins. Production auth cookies use `Secure`,
-`HttpOnly`, and `SameSite=None` so they can be sent between separate Vercel
-projects; custom frontend/API domains under the same site are preferable where
-available.
+`VITE_API_URL` is an optional local-development override. Production requests
+use the frontend origin and the `/api/*` rewrite so the browser receives the
+HttpOnly auth cookie as a first-party cookie instead of relying on cross-site
+cookie support. The API allows credentialed CORS only from configured frontend
+origins and production auth cookies use `Secure` and `HttpOnly`.
 
 ## Trading features
 

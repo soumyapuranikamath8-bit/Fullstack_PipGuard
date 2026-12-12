@@ -45,6 +45,15 @@ function App() {
         />
 
         <Route
+          path="/live-trading"
+          element={
+            <Suspense fallback={<div className="loading-screen">Loading Live Trading...</div>}>
+              <ForexCharts liveTradingMode />
+            </Suspense>
+          }
+        />
+
+        <Route
           path="/trading-journal"
           element={
             <Suspense fallback={<div className="loading-screen">Loading trading journal…</div>}>
