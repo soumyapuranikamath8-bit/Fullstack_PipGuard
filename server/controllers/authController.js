@@ -4,6 +4,9 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 
+const SESSION_DURATION = '30d';
+const SESSION_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID
 );
@@ -15,7 +18,7 @@ const createToken = (user) => {
       role: user.role,
     },
     process.env.JWT_SECRET,
-    { expiresIn: '1d' }
+    { expiresIn: SESSION_DURATION }
   );
 };
 
@@ -32,7 +35,7 @@ const authCookieOptions = () => {
 const setAuthCookie = (res, token) => {
   res.cookie('pipguard_token', token, {
     ...authCookieOptions(),
-    maxAge: 24 * 60 * 60 * 1000,
+    maxAge: SESSION_MAX_AGE,
   });
 };
 
